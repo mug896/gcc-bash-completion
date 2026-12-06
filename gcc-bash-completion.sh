@@ -51,7 +51,7 @@ _gcc()
     if [[ $preo == @(-Wl|-Wa) || $prev == @(-Xlinker|-Xassembler) ]]; then
         help=$( $cmd -v --help 2> /dev/null )
         [[ $preo == -Wl || $prev == -Xlinker ]] && args="ld" || args="as"
-        local filter_str='/^Usage: .*'"$args"' /,/^Report bugs to/' 
+        local filter_str='/^Usage: .*'"-$args"'/,/^Report bugs to/' 
 
         if [[ $cur == -* || $prev == @(-Xlinker|-Xassembler) ]]; then
             words=$(<<< $help sed -En "$filter_str"'{
