@@ -47,7 +47,6 @@ _gcc()
     for ((i = COMP_CWORD - 1; i > 0; i--)); do
         [[ ${COMP_WORDS[i]} == -* ]] && { preo2=${COMP_WORDS[i]}; break ;}
     done
-
     if [[ $preo == @(-Wl|-Wa) || $prev == @(-Xlinker|-Xassembler) ]]; then
         help=$( $cmd -v --help 2> /dev/null )
         [[ $preo == -Wl || $prev == -Xlinker ]] && args="ld" || args="as"
@@ -85,7 +84,11 @@ _gcc()
         fi
 
     elif [[ -n $preo ]]; then
-        [[ $prev == $preo ]] && args="$prev=" || args="$preo=$prev="
+        if [[ $cur_o == "," || $prev_o == "," ]]; then
+           args="$preo=" 
+        else
+            [[ $prev == $preo ]] && args="$prev=" || args="$preo=$prev="
+        fi
         words=$( $cmd --completion="$args" | sed -E 's/^'"$args"'//; s/=.*$/=/' )
     fi
 
