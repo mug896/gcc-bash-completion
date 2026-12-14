@@ -85,7 +85,7 @@ _gcc()
 
     elif [[ -n $preo ]]; then
         if [[ $cur_o == "," || $prev_o == "," ]]; then
-           args="$preo=" 
+            args="$preo="
         else
             [[ $prev == $preo ]] && args="$prev=" || args="$preo=$prev="
         fi
