@@ -16,24 +16,17 @@ For example, you can try to search for completion words using the glob character
 `*`, `?`, `[...]` while writing the command line like this:
 
 ```sh
+bash$ gcc -Wall -Wextra -fsani[tab]
 
-bash$ gcc -save-temps -*alias*[tab]
+bash$ gcc -Wall -Wextra -fsanitize=[tab]
 
-bash$ gcc -save-temps -*[tab]
+bash$ gcc -Wall -Wextra -Wl,-[tab]
 
-----------------------------------------------------------
+bash$ gcc -Wall -Wextra -Wl,-z,[tab]
 
-bash$ gcc -save-temps -Wl,-z,[tab]
-bndplt                    lam-u57-report=           nostart-stop-gc
-call-nop=                 lazy                      notext
-cet-report=               loadfltr                  nounique
-. . .
+bash$ gcc -Wall -Wextra -*alias*[tab]
 
-----------------------------------------------------------
-
-bash$ gcc -Q -O2 --help=[tab]
-common        optimizers    separate      undocumented  
-joined        params        target        warnings
+bash$ gcc -Wall -Wextra -*[tab]
 ```
 
 
